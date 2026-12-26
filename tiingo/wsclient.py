@@ -98,9 +98,11 @@ class TiingoWebsocketClient:
 
         return on_msg_cb_local
 
-    # since methods need to be unbound in order for websocketClient these methods don't have a self as their first parameter
-    def on_error(ws, error):  # lgtm[py/not-named-self]
+    # Static methods keep the callback signatures unbound when accessed on the client.
+    @staticmethod
+    def on_error(ws, error):
         print(error)
 
-    def on_close(ws):  # lgtm[py/not-named-self]
+    @staticmethod
+    def on_close(ws, close_status_code=None, close_msg=None):
         pass
